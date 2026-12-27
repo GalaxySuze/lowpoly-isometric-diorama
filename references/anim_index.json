@@ -1,0 +1,515 @@
+[
+ {
+  "file": "25839528_Ancient-Rome.mp4",
+  "stem": "Ancient-Rome",
+  "theme": "城市街景",
+  "camera": "俯视缓慢推移",
+  "motion": "市场物件（⚠️ 半写实光，风格存疑）",
+  "dur": 8.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "6810648_Casino-Hero-Animation.mp4",
+  "stem": "Casino-Hero-Animation",
+  "theme": "城市街景",
+  "camera": "极缓环绕",
+  "motion": "摩天轮旋转、霓虹招牌呼吸",
+  "dur": 5.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "15316368_Cloud-66-NFT.mp4",
+  "stem": "Cloud-66-NFT",
+  "theme": "城市街景",
+  "camera": "固定机位",
+  "motion": "霓虹（⚠️ 画面含推广文字）",
+  "dur": 4.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "6995236_Cloud-Station-Animation.mp4",
+  "stem": "Cloud-Station-Animation",
+  "theme": "城市街景",
+  "camera": "固定机位",
+  "motion": "车辆出入、霓虹灯管呼吸",
+  "dur": 6.7,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "21379751_Cyberpunk-Nightclub.mp4",
+  "stem": "Cyberpunk-Nightclub",
+  "theme": "城市街景",
+  "camera": "固定机位",
+  "motion": "霓虹闪烁、车灯扫过、雨丝、人群",
+  "dur": 8.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "9112344_Polywork-City-at-Night.mp4",
+  "stem": "Polywork-City-at-Night",
+  "theme": "城市街景",
+  "camera": "固定机位",
+  "motion": "成片窗灯随机切换、气球升降、车流",
+  "dur": 15.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "6439900_Animated-Dragon-and-Wall.mp4",
+  "stem": "Animated-Dragon-and-Wall",
+  "theme": "奇幻魔法",
+  "camera": "固定机位",
+  "motion": "龙绕塔飞行、尾部光迹",
+  "dur": 6.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "6279327_Animated-Harry-Potter-Flying-Car.mp4",
+  "stem": "Animated-Harry-Potter-Flying-Car",
+  "theme": "奇幻魔法",
+  "camera": "固定机位",
+  "motion": "飞车掠入、扫光、雾",
+  "dur": 2.7,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "15463253_Blacksmith-Game-Asset.mp4",
+  "stem": "Blacksmith-Game-Asset",
+  "theme": "奇幻魔法",
+  "camera": "固定机位",
+  "motion": "炉火光呼吸、物件微动",
+  "dur": 4.9,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "18432170_Dark-Arts-Classroom.mp4",
+  "stem": "Dark-Arts-Classroom",
+  "theme": "奇幻魔法",
+  "camera": "固定机位",
+  "motion": "烛光呼吸、尘埃粒子",
+  "dur": 8.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "18618302_Potions-Class.mp4",
+  "stem": "Potions-Class",
+  "theme": "奇幻魔法",
+  "camera": "固定机位",
+  "motion": "吊灯摆动、药剂发光、蒸汽",
+  "dur": 8.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "18442681_Stranger-Things.mp4",
+  "stem": "Stranger-Things",
+  "theme": "奇幻魔法",
+  "camera": "固定机位",
+  "motion": "云雾飘动、人物上下楼梯、门光",
+  "dur": 4.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "24359875_Home-Studio.mp4",
+  "stem": "Home-Studio",
+  "theme": "室内空间",
+  "camera": "固定机位",
+  "motion": "屏幕闪烁、灯光变化",
+  "dur": 4.7,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "26294290_Saloon-Diorama.mp4",
+  "stem": "Saloon-Diorama",
+  "theme": "室内空间",
+  "camera": "固定机位+极缓推",
+  "motion": "烛光呼吸、物件微动",
+  "dur": 8.3,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "15408210_Smart-Home-3D-Experience.mp4",
+  "stem": "Smart-Home-3D-Experience",
+  "theme": "室内空间",
+  "camera": "UI 演示（房间盒+面板切换）",
+  "motion": "灯光随 UI 状态切换",
+  "dur": 9.3,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "18293248_Kenobi.mp4",
+  "stem": "Kenobi",
+  "theme": "科幻太空",
+  "camera": "极缓环绕",
+  "motion": "角色光剑挥舞、飞船灯闪烁",
+  "dur": 16.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "24245701_Martian-Life.mp4",
+  "stem": "Martian-Life",
+  "theme": "科幻太空",
+  "camera": "固定机位",
+  "motion": "雷达旋转、烟雾、舱内灯",
+  "dur": 42.2,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "25865186_Real-Time-Strategy-Animation.mp4",
+  "stem": "Real-Time-Strategy-Animation",
+  "theme": "科幻太空",
+  "camera": "俯视缓慢推移",
+  "motion": "车辆行驶、炮塔转动",
+  "dur": 10.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "8026110_Star-Wars-Battle-of-Hoth-Animation.mp4",
+  "stem": "Star-Wars-Battle-of-Hoth-Animation",
+  "theme": "科幻太空",
+  "camera": "固定机位",
+  "motion": "AT-AT 行走、雪花粒子",
+  "dur": 6.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "8069185_Star-Wars-Battle-of-Hoth-Anime.mp4",
+  "stem": "Star-Wars-Battle-of-Hoth-Anime",
+  "theme": "科幻太空",
+  "camera": "环绕+环境色渐变（紫→蓝）",
+  "motion": "AT-AT 行走",
+  "dur": 6.1,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "7904591_Star-Wars-X-Wing-Animation.mp4",
+  "stem": "Star-Wars-X-Wing-Animation",
+  "theme": "科幻太空",
+  "camera": "镜头跟随编队",
+  "motion": "战机编队飞行、引擎光、爆炸光点",
+  "dur": 8.4,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "25810649_Adventure-Island.mp4",
+  "stem": "Adventure-Island",
+  "theme": "自然户外",
+  "camera": "固定机位",
+  "motion": "旗帜、水花（⚠️ 倒锥浮空岛，原作少数例外）",
+  "dur": 8.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "25205879_Forest-Cabin.mp4",
+  "stem": "Forest-Cabin",
+  "theme": "自然户外",
+  "camera": "固定机位",
+  "motion": "树叶摆动、烟囱炊烟、水面涟漪",
+  "dur": 5.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "24554288_Forest-Camp.mp4",
+  "stem": "Forest-Camp",
+  "theme": "自然户外",
+  "camera": "固定机位",
+  "motion": "树冠摇摆、炊烟、旗帜微动",
+  "dur": 8.3,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "23870416_I-made-a-game-for-Vision-Pro.mp4",
+  "stem": "I-made-a-game-for-Vision-Pro",
+  "theme": "自然户外",
+  "camera": "游戏实录（多镜头剪辑）",
+  "motion": "角色走动（非单镜头循环）",
+  "dur": 33.3,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "27732436_Low-Poly-Oasis.mp4",
+  "stem": "Low-Poly-Oasis",
+  "theme": "自然户外",
+  "camera": "高俯视缓慢推移",
+  "motion": "场景近静态（俯角变化为主）",
+  "dur": 9.6,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "27325790_Spring-Camping.mp4",
+  "stem": "Spring-Camping",
+  "theme": "自然户外",
+  "camera": "缓慢平移推近",
+  "motion": "溪流、树影、房车旁物件",
+  "dur": 10.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "21264644_Windmill-Farm.mp4",
+  "stem": "Windmill-Farm",
+  "theme": "自然户外",
+  "camera": "固定机位",
+  "motion": "风车叶片旋转（标志性生命源）",
+  "dur": 8.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "26132109_Cozy-Survival-Game-Demo.mp4",
+  "stem": "Cozy-Survival-Game-Demo",
+  "theme": "角色互动",
+  "camera": "镜头跟随角色",
+  "motion": "角色走动、农作互动",
+  "dur": 16.8,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "18479999_Inquisitor.mp4",
+  "stem": "Inquisitor",
+  "theme": "角色互动",
+  "camera": "固定机位",
+  "motion": "黑袍角色踱步、红色霓虹闪烁",
+  "dur": 8.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "18554696_Martian-Funk.mp4",
+  "stem": "Martian-Funk",
+  "theme": "角色互动",
+  "camera": "固定机位",
+  "motion": "宇航员挥手、机器人动作（角色表演为主）",
+  "dur": 6.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "7035730_Mad-Max-Animation.mp4",
+  "stem": "Mad-Max-Animation",
+  "theme": "载具场景",
+  "camera": "镜头跟随主体",
+  "motion": "荒野疾驰、扬尘、车灯",
+  "dur": 4.0,
+  "kind": "lowpoly场景动画"
+ },
+ {
+  "file": "14437225_3D-App-Experience.mp4",
+  "stem": "3D-App-Experience",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 10.0,
+  "kind": "排除"
+ },
+ {
+  "file": "14657576_3D-Car-Navigation.mp4",
+  "stem": "3D-Car-Navigation",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 11.1,
+  "kind": "排除"
+ },
+ {
+  "file": "5978512_3D-Scroll-UI.mp4",
+  "stem": "3D-Scroll-UI",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 9.0,
+  "kind": "排除"
+ },
+ {
+  "file": "19864016_50-OFF-All-Courses.mp4",
+  "stem": "50-OFF-All-Courses",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 6.0,
+  "kind": "排除"
+ },
+ {
+  "file": "5771375_Best-of-2018.mp4",
+  "stem": "Best-of-2018",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 5.9,
+  "kind": "排除"
+ },
+ {
+  "file": "25433705_Blender-Lighting-Quick-Tip.mp4",
+  "stem": "Blender-Lighting-Quick-Tip",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 4.0,
+  "kind": "排除"
+ },
+ {
+  "file": "5609518_Consulting-Homepage.mp4",
+  "stem": "Consulting-Homepage",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 6.0,
+  "kind": "排除"
+ },
+ {
+  "file": "23678852_Free-Starter-Blender-Course.mp4",
+  "stem": "Free-Starter-Blender-Course",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 8.0,
+  "kind": "排除"
+ },
+ {
+  "file": "25613835_Keypad-Animation.mp4",
+  "stem": "Keypad-Animation",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 4.7,
+  "kind": "排除"
+ },
+ {
+  "file": "6219712_Likes-Likes-Likes.mp4",
+  "stem": "Likes-Likes-Likes",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 3.3,
+  "kind": "排除"
+ },
+ {
+  "file": "17459677_Meditation-App-Concept.mp4",
+  "stem": "Meditation-App-Concept",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 7.0,
+  "kind": "排除"
+ },
+ {
+  "file": "5575807_Phone-AI-Presentation.mp4",
+  "stem": "Phone-AI-Presentation",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 12.0,
+  "kind": "排除"
+ },
+ {
+  "file": "5940364_Touch-and-Go-Animation.mp4",
+  "stem": "Touch-and-Go-Animation",
+  "theme": "排除-UI推广",
+  "camera": "-",
+  "motion": "-",
+  "dur": 6.0,
+  "kind": "排除"
+ },
+ {
+  "file": "16780853_3D-HMI-Animation.mp4",
+  "stem": "3D-HMI-Animation",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 8.0,
+  "kind": "排除"
+ },
+ {
+  "file": "27271078_Artemis-Moon-Base-Process.mp4",
+  "stem": "Artemis-Moon-Base-Process",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 10.0,
+  "kind": "排除"
+ },
+ {
+  "file": "21474704_Cloud-66-in-Unreal-Engine-5.mp4",
+  "stem": "Cloud-66-in-Unreal-Engine-5",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 29.5,
+  "kind": "排除"
+ },
+ {
+  "file": "27652063_Dark-Fantasy-Book.mp4",
+  "stem": "Dark-Fantasy-Book",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 10.0,
+  "kind": "排除"
+ },
+ {
+  "file": "26726265_Resident-Evil.mp4",
+  "stem": "Resident-Evil",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 16.0,
+  "kind": "排除"
+ },
+ {
+  "file": "26363441_Sci-Fi-Rover-Concept.mp4",
+  "stem": "Sci-Fi-Rover-Concept",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 8.0,
+  "kind": "排除"
+ },
+ {
+  "file": "26843225_Space-Hauler.mp4",
+  "stem": "Space-Hauler",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 15.0,
+  "kind": "排除"
+ },
+ {
+  "file": "27093170_Spaceport-Animation.mp4",
+  "stem": "Spaceport-Animation",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 25.0,
+  "kind": "排除"
+ },
+ {
+  "file": "26897646_Stranger-Things-Squawk-Van.mp4",
+  "stem": "Stranger-Things-Squawk-Van",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 15.0,
+  "kind": "排除"
+ },
+ {
+  "file": "18122150_Synthwave.mp4",
+  "stem": "Synthwave",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 8.0,
+  "kind": "排除"
+ },
+ {
+  "file": "21054258_Unreal-Ancient-Ruins.mp4",
+  "stem": "Unreal-Ancient-Ruins",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 7.0,
+  "kind": "排除"
+ },
+ {
+  "file": "21204702_Water-Mill-Unreal-Engine-5.mp4",
+  "stem": "Water-Mill-Unreal-Engine-5",
+  "theme": "排除-非lowpoly写实",
+  "camera": "-",
+  "motion": "-",
+  "dur": 16.0,
+  "kind": "排除"
+ }
+]

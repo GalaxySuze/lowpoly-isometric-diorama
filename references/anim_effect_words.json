@@ -1,0 +1,542 @@
+{
+ "generated_from": "Polygon Runway Dribbble 教学封面（-Tutorial）标题",
+ "source_dir": "Polygon Runway Dribbble 教学封面（本地视频文件不随包分发）",
+ "tutorial_count": 178,
+ "method": "剥 <id>_ 前缀与 -Tutorial.mp4 后缀 → 按 \"-\" 切词 → 与显式 MOTION_LEXICON 比对计数；不做模糊语义推断，场景名词与 IP 名不计入。",
+ "category_order": [
+  "形式标记",
+  "自然动效",
+  "载具动效",
+  "机械动效",
+  "UI/产品动效",
+  "角色/互动"
+ ],
+ "effect_words": [
+  {
+   "word": "Animation",
+   "count": 40,
+   "example": "15282448_Abstract-Animation-Tutorial.mp4",
+   "category": "形式标记",
+   "share_of_tutorials": 22.5
+  },
+  {
+   "word": "Game",
+   "count": 5,
+   "example": "19490188_Game-Animation-Tutorial.mp4",
+   "category": "角色/互动",
+   "share_of_tutorials": 2.8
+  },
+  {
+   "word": "Icon",
+   "count": 5,
+   "example": "19029917_Animated-Icon-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 2.8
+  },
+  {
+   "word": "Animated",
+   "count": 3,
+   "example": "18591604_Animated-Beach-Tutorial.mp4",
+   "category": "形式标记",
+   "share_of_tutorials": 1.7
+  },
+  {
+   "word": "Car",
+   "count": 3,
+   "example": "17762324_Car-Loop-Tutorial.mp4",
+   "category": "载具动效",
+   "share_of_tutorials": 1.7
+  },
+  {
+   "word": "Phone",
+   "count": 3,
+   "example": "17707228_Phone-Animation-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 1.7
+  },
+  {
+   "word": "Product",
+   "count": 3,
+   "example": "24525542_Product-Animation-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 1.7
+  },
+  {
+   "word": "Beach",
+   "count": 2,
+   "example": "18591604_Animated-Beach-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Boat",
+   "count": 2,
+   "example": "18928710_Animated-Boat-Tutorial.mp4",
+   "category": "载具动效",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Factory",
+   "count": 2,
+   "example": "21578285_Factory-Animation-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Flower",
+   "count": 2,
+   "example": "21031436_Flower-Animation-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Glowing",
+   "count": 2,
+   "example": "21833948_Glowing-Flower-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Guitar",
+   "count": 2,
+   "example": "18186827_Guitar-Tutorial.mp4",
+   "category": "角色/互动",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Haunted",
+   "count": 2,
+   "example": "19660860_Haunted-Animation-Tutorial.mp4",
+   "category": "角色/互动",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Lantern",
+   "count": 2,
+   "example": "22917907_Jack-O-Lantern-Tutorial.mp4",
+   "category": "角色/互动",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Pattern",
+   "count": 2,
+   "example": "24435899_3D-Pattern-Animation-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Snow",
+   "count": 2,
+   "example": "20332170_Snow-Globe-Animation-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Wind",
+   "count": 2,
+   "example": "21273338_Tree-Wind-Animation-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 1.1
+  },
+  {
+   "word": "Airplane",
+   "count": 1,
+   "example": "18036289_Airplane-Animation-Tutorial.mp4",
+   "category": "载具动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Alert",
+   "count": 1,
+   "example": "25176628_Alert-Animation-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Arm",
+   "count": 1,
+   "example": "19763743_Robot-Arm-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Audio",
+   "count": 1,
+   "example": "24567155_Audio-Visualizer-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Battery",
+   "count": 1,
+   "example": "21898531_Battery-Animation-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Cannon",
+   "count": 1,
+   "example": "19881977_Cannon-Fire-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Chest",
+   "count": 1,
+   "example": "24085810_Chest-Animation-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Clock",
+   "count": 1,
+   "example": "22447406_Clock-Animation-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Cloth",
+   "count": 1,
+   "example": "24674319_Cloth-Animation-Tutorial.mp4",
+   "category": "角色/互动",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Clouds",
+   "count": 1,
+   "example": "18466364_Clouds-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Docking",
+   "count": 1,
+   "example": "22177575_Docking-Boat-Tutorial.mp4",
+   "category": "载具动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Driving",
+   "count": 1,
+   "example": "20565039_Driving-Animation-Tutorial.mp4",
+   "category": "载具动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Drone",
+   "count": 1,
+   "example": "20381205_Drone-Tutorial.mp4",
+   "category": "载具动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Falling",
+   "count": 1,
+   "example": "24911406_Falling-Leaves-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Fire",
+   "count": 1,
+   "example": "19881977_Cannon-Fire-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Gauge",
+   "count": 1,
+   "example": "24956978_Gauge-Animation-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Globe",
+   "count": 1,
+   "example": "20332170_Snow-Globe-Animation-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Helicopter",
+   "count": 1,
+   "example": "18674371_Helicopter-Animation-Tutorial.mp4",
+   "category": "载具动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Laptop",
+   "count": 1,
+   "example": "22124680_Laptop-Animation-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Leaves",
+   "count": 1,
+   "example": "24911406_Falling-Leaves-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Loading",
+   "count": 1,
+   "example": "26173057_3D-Loading-Animation-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Logo",
+   "count": 1,
+   "example": "19723195_Logo-Animation-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Loop",
+   "count": 1,
+   "example": "17762324_Car-Loop-Tutorial.mp4",
+   "category": "形式标记",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Motion",
+   "count": 1,
+   "example": "22380482_Motion-Capture-Tutorial.mp4",
+   "category": "形式标记",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Piano",
+   "count": 1,
+   "example": "26019003_Piano-Animation-Tutorial.mp4",
+   "category": "角色/互动",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Robot",
+   "count": 1,
+   "example": "19763743_Robot-Arm-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Shroom",
+   "count": 1,
+   "example": "27727096_Glowing-Shroom-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Switch",
+   "count": 1,
+   "example": "20707067_Switch-Animation-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Tree",
+   "count": 1,
+   "example": "21273338_Tree-Wind-Animation-Tutorial.mp4",
+   "category": "自然动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Trophy",
+   "count": 1,
+   "example": "19353465_Trophy-Animation-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "UFO",
+   "count": 1,
+   "example": "20889199_UFO-Animation-Tutorial.mp4",
+   "category": "载具动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Visualizer",
+   "count": 1,
+   "example": "24567155_Audio-Visualizer-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Volume",
+   "count": 1,
+   "example": "24444347_Volume-Animation-Tutorial.mp4",
+   "category": "UI/产品动效",
+   "share_of_tutorials": 0.6
+  },
+  {
+   "word": "Watch",
+   "count": 1,
+   "example": "20943563_Watch-Animation-Tutorial.mp4",
+   "category": "机械动效",
+   "share_of_tutorials": 0.6
+  }
+ ],
+ "top_raw_tokens": [
+  {
+   "token": "Animation",
+   "count": 40
+  },
+  {
+   "token": "Room",
+   "count": 8
+  },
+  {
+   "token": "Cyberpunk",
+   "count": 6
+  },
+  {
+   "token": "Retro",
+   "count": 5
+  },
+  {
+   "token": "Icon",
+   "count": 5
+  },
+  {
+   "token": "Game",
+   "count": 5
+  },
+  {
+   "token": "3D",
+   "count": 5
+  },
+  {
+   "token": "Diorama",
+   "count": 4
+  },
+  {
+   "token": "The",
+   "count": 4
+  },
+  {
+   "token": "Illustration",
+   "count": 4
+  },
+  {
+   "token": "Phone",
+   "count": 3
+  },
+  {
+   "token": "Car",
+   "count": 3
+  },
+  {
+   "token": "X",
+   "count": 3
+  },
+  {
+   "token": "Summer",
+   "count": 3
+  },
+  {
+   "token": "Animated",
+   "count": 3
+  },
+  {
+   "token": "Space",
+   "count": 3
+  },
+  {
+   "token": "Home",
+   "count": 3
+  },
+  {
+   "token": "Truck",
+   "count": 3
+  },
+  {
+   "token": "and",
+   "count": 3
+  },
+  {
+   "token": "Studio",
+   "count": 3
+  },
+  {
+   "token": "Island",
+   "count": 3
+  },
+  {
+   "token": "Star",
+   "count": 3
+  },
+  {
+   "token": "Wars",
+   "count": 3
+  },
+  {
+   "token": "Survival",
+   "count": 3
+  },
+  {
+   "token": "Product",
+   "count": 3
+  },
+  {
+   "token": "Low",
+   "count": 3
+  },
+  {
+   "token": "Poly",
+   "count": 3
+  },
+  {
+   "token": "Abstract",
+   "count": 2
+  },
+  {
+   "token": "Guitar",
+   "count": 2
+  },
+  {
+   "token": "Beach",
+   "count": 2
+  },
+  {
+   "token": "Boat",
+   "count": 2
+  },
+  {
+   "token": "Haunted",
+   "count": 2
+  },
+  {
+   "token": "Snow",
+   "count": 2
+  },
+  {
+   "token": "Last",
+   "count": 2
+  },
+  {
+   "token": "of",
+   "count": 2
+  },
+  {
+   "token": "Us",
+   "count": 2
+  },
+  {
+   "token": "Living",
+   "count": 2
+  },
+  {
+   "token": "Food",
+   "count": 2
+  },
+  {
+   "token": "Castle",
+   "count": 2
+  },
+  {
+   "token": "Flower",
+   "count": 2
+  }
+ ]
+}
