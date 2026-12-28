@@ -1,135 +1,174 @@
-# LowPoly Isometric Diorama（低多边形等轴测微缩场景 Skill）
-
-一个给 AI 编程助手（WorkBuddy / Claude Code / CodeBuddy 等支持 Skill 的工具）使用的 **Low-Poly 等轴测微缩立体景（diorama）提示词与质检技能包**。
-
-输入一句话题材（例如「夜晚的森林炼金术士小屋」）或一张参考图，它会按照校准过的风格常量生成可直接粘贴到豆包、Midjourney、Flux、SD 的中英提示词，并附带你做静态图转短视频的动态提示词与本地量化质检脚本。
-
-## 效果示例（图位预留，精选后补入）
-
-> 以下展示区预留给作者本人使用该 Skill 生成的实测作品精选图（4:3 等轴测微缩景，太空舱室、奇幻房间、湖畔城堡等题材）。示例图位已按 `01.jpg`–`06.jpg` 预留，选图后放入 `references/showcase/` 并取消下方注释即可自动展示。
-
-<!-- SHOWCASE_GALLERY_START -->
-<!-- 精选图位待作者挑选填入（本地不擅自塞入示例图）：
 <p align="center">
-  <img src="references/showcase/01.jpg" width="32%" alt="作品示例 1"/>
-  <img src="references/showcase/02.jpg" width="32%" alt="作品示例 2"/>
-  <img src="references/showcase/03.jpg" width="32%" alt="作品示例 3"/>
+  <img src="./assets/readme/hero.svg" width="100%" alt="LowPoly 微缩场景 Skill：面向 AI Agent 工具的等轴测微缩立体景提示词生成与质检工具包，以 Seedream 5.5 生图模型校准">
 </p>
+
 <p align="center">
-  <img src="references/showcase/04.jpg" width="32%" alt="作品示例 4"/>
-  <img src="references/showcase/05.jpg" width="32%" alt="作品示例 5"/>
-  <img src="references/showcase/06.jpg" width="32%" alt="作品示例 6"/>
+  <img src="./assets/readme/badge-model.svg" height="28" alt="生图模型 Seedream 5.5">
+  &nbsp;
+  <img src="./assets/readme/badge-version.svg" height="28" alt="版本 v1.0.0">
+  &nbsp;
+  <img src="./assets/readme/badge-license.svg" height="28" alt="MIT 开源许可证">
 </p>
--->
-<!-- SHOWCASE_GALLERY_END -->
 
-## 它能帮你解决什么
+**lowpoly-isometric-diorama** 是一个给 AI Agent 工具使用的 Low-Poly 等轴测微缩立体景（diorama）提示词与质检 Skill（已在 WorkBuddy、Codex、Claude Code 中测试过）。
 
-随手写一句「low-poly 微缩场景」，模型常出现透视汇聚、背景跑出远景地平线、塑料玩具感或马卡龙色、倒锥浮空岛乱飘、小物件塞太满等问题。这个 Skill 把这些坑固化成可执行的纪律与脚本：
+输入一句话题材或一张参考图，它会按照校准过的风格常量生成中英提示词，并附带你做静态图转短视频的动态提示词与本地量化质检脚本。提示词以 **Seedream 5.5 生图模型**为校准基准，其他生图模型待测试。
 
-- **8 条实战铁律与 17 项风格常量**：正交投影、35.264° 等轴测、4:3 画幅、实体厚板基座、封闭空间无远景、冷环境光 + 暖顶光、低面数分面着色（flat shading）等常量锁死，只允许题材、配色、时段、基座、背景、生命源等变量轴调整。
-- **多平台方言生成器**（`scripts/gen_prompt.py`）：默认输出适配豆包 / Seedream 的中文提示词（含前置黏土质感否定补丁与强肯定句约束），也支持 `--platform mj|flux|sd` 英文输出与 4 变体轮换。
-- **静帧转短视频提示词模块**（`scripts/gen_video_prompt.py`）：固定机位 + 五型真实位移生命源（旋转 / 摆动 / 水流 / 行进 / 漂浮等），专治图生视频「整片冻结」或「靠明暗闪烁冒充运动」。
-- **本地量化质检**（`gen_prompt.py --check`、`gen_video_prompt.py --check`）：静态图对照彩度 chroma、亮度、冷暗部占比、拥挤度给出方向化修正建议；视频按逐帧帧差与位移覆盖口径检测「假运动」。所有数值判据来自程序化统计，不凭感觉。
+## 核心能力
+
+- **稳定的风格常量体系**：固化正交投影、35.264° 等轴测俯角、4:3 画幅、实体厚板基座、封闭空间无远景与冷暖光影对比等核心常量，仅开放题材、配色、时段等变量槽位供调整。
+- **多模式槽位生成**：支持纯文字题材与参考图两种输入方式；参考图仅提取场景内容元素，不继承原图透视、配色浓度与时段，风格语言由常量统一接管。
+- **面向 Seedream 5.5 校准的提示词输出**：内置针对生图模型常见偏差（软胶与黏土质感、暗部偏灰、元素超载）的前置约束与强肯定句改写，并支持一次生成多个配色变体。
+- **图生视频动态提示词模块**：采用固定机位与真实位移生命源设计，针对图生视频中的画面静止或仅靠亮度闪烁产生的假运动提供规避方案。
+- **本地量化质检脚本**：静态图检查彩度、亮度、暗部冷色与元素拥挤度；视频检查逐帧位移与运动覆盖指标，并给出按偏离方向区分的调整建议。
+
+## 适用与验证边界
+
+为便于判断是否适合你的使用场景，明确列出当前的测试与验证范围：
+
+| 项目 | 当前范围与状态 |
+| --- | --- |
+| Agent 运行环境 | 已在 **WorkBuddy、Codex、Claude Code** 中测试过 |
+| 生图模型 | 以 **Seedream 5.5 生图模型**为校准基准；**其他生图模型待测试** |
+| 提示词生成依赖 | Python 3 标准库，无需安装第三方包，离线本地运行 |
+| 本地质检可选依赖 | 静态图质检需 Pillow；视频质检需 numpy 与 Pillow（未安装不影响提示词生成） |
+| 密钥与计费 | 本包不内置第三方绘图或视频平台密钥，也不会自动调用扣费接口；出图与视频生成由你自行在相应工具中完成 |
 
 ## 安装
 
-### 方式一：运行自带安装脚本（推荐）
+支持以下 Agent 工具，安装脚本会将本技能包软链至对应的技能目录（指定单个工具时，`--tool` 参数值依次为 `workbuddy`、`codex`、`claude`）：
+
+| Agent 工具 | 技能目录 |
+| --- | --- |
+| WorkBuddy | `~/.workbuddy/skills` |
+| Codex | `~/.codex/skills` |
+| Claude Code | `~/.claude/skills` |
+
+### 方式一：通过安装脚本安装（推荐）
 
 ```bash
 git clone https://github.com/GalaxySuze/lowpoly-isometric-diorama.git
 cd lowpoly-isometric-diorama
-bash scripts/install.sh          # 安装软链到 ~/.workbuddy/skills 与 ~/.claude/skills，并装 Claude Code 斜杠命令
-bash scripts/install.sh --check  # 校验安装结果
+
+# 安装到全部支持的 Agent（默认）
+bash scripts/install.sh
+
+# 或仅安装到指定工具（workbuddy / codex / claude）
+bash scripts/install.sh --tool workbuddy
+
+# 校验安装状态
+bash scripts/install.sh --check
 ```
 
-脚本只会软链当前目录（若目标位置已有同名目录，会先自动备份成 `.bak-时间戳` 再软链，不会丢东西）。如需同时安装到 CodeBuddy / Qoder / TRAE，可加 `--all`。
+安装脚本使用软链保持单一文件来源。若目标位置已存在同名目录，会先自动备份为 `.bak-时间戳` 再建立软链，不会直接删除原有文件。
 
-### 方式二：手动软链（不跑任何脚本，最透明）
+### 方式二：手动软链安装
 
-把整个仓库目录软链到你所用工具的 `skills` 目录，**目录名保持 `lowpoly-isometric-diorama`**（与 `SKILL.md` 里的 `name` 一致）：
+也可以直接将整个仓库目录软链到对应工具的技能目录，目录名保持 `lowpoly-isometric-diorama`：
 
 ```bash
-ln -s "$(pwd)" ~/.workbuddy/skills/lowpoly-isometric-diorama
-# 或者 Claude Code：
-ln -s "$(pwd)" ~/.claude/skills/lowpoly-isometric-diorama
+ln -s "$(pwd)" ~/.workbuddy/skills/lowpoly-isometric-diorama   # WorkBuddy
+ln -s "$(pwd)" ~/.codex/skills/lowpoly-isometric-diorama       # Codex
+ln -s "$(pwd)" ~/.claude/skills/lowpoly-isometric-diorama      # Claude Code
 ```
 
-在 WorkBuddy 中也可以直接从技能市场搜索同名技能安装（如已上架，以市场页面为准）。
+> 安装完成后，请新建或重启对应的 Agent 会话以加载本 Skill。
 
 ## 快速上手
 
-### 1. 直接对 AI 说话（最常用）
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/workflow-dark.png">
+  <img src="./assets/readme/workflow-light.png" width="100%" alt="LowPoly 微缩场景 Skill 从题材或参考图输入、提示词生成、Seedream 5.5 出图、本地质检到图生视频的操作流程图">
+</picture>
 
-把题材说清楚即可，AI 会读取本 Skill 的 `SKILL.md` 并调用生成脚本：
+### 1. 直接用自然语言调用
 
-> 帮我做一个「雪夜里的灯塔守塔人小屋」的 low-poly 等轴测微缩场景提示词，用豆包出图。
+安装后在支持的 AI Agent 会话中直接说明题材或提供参考图即可：
 
-> 参考这张图片（贴图或给路径），只取它的场景内容，帮我转成 low-poly 微缩立体景提示词。
+> 帮我生成一个「雪夜森林中的灯塔守塔人小屋」的 LowPoly 等轴测微缩场景提示词，比例 4:3。
 
-> 这张定稿图我想做成 6 秒的小红书视频，帮我出静态转动态提示词，主运动用水流和树冠摆动。
+> 参考这张图片（提供路径或附件），只提取它的场景内容，帮我转成 LowPoly 微缩立体景提示词。
 
-### 2. 直接用命令行脚本（零 AI 也能跑提示词生成）
+> 这张静态图已经定稿，帮我生成一段 6 秒的图生视频提示词，主运动用树冠摆动和水流。
 
-提示词生成本身**只用 Python 3 标准库**，不装任何第三方库即可运行：
+### 2. 通过脚本命令直接运行
+
+提示词生成器可脱离 AI 会话独立运行，仅依赖 Python 3 标准库：
 
 ```bash
-# 生成豆包中文版（默认）
+# 生成中文提示词（以 Seedream 5.5 校准）
 python3 scripts/gen_prompt.py --subject "湖畔风车小镇" --time dusk
-
-# 生成英文版（MJ / Flux / SD 方言）
-python3 scripts/gen_prompt.py --subject "forest alchemist cabin" --platform mj --time night
 
 # 一次生成 4 个不同配色的变体
 python3 scripts/gen_prompt.py --subject "雪山温泉旅馆" --variants 4 --vary palette
 
 # 生成图生视频提示词（指定主生命源与辅助运动）
 python3 scripts/gen_video_prompt.py --subject "湖畔风车小镇" --life fall --sub water --mood breathe --cam lock --dur 6
+
+# 对已生成的图片做本地指标检查（需安装 Pillow）
+pip install pillow
+python3 scripts/gen_prompt.py --check "/path/to/image.png"
 ```
 
-需要本地质检图片/视频时，额外安装 Pillow（图片质检）或 numpy + Pillow（视频质检）即可：
+完整的槽位取值、提示词骨架说明与翻车修复表见仓库内的 [`SKILL.md`](./SKILL.md)。
 
-```bash
-pip install pillow numpy   # 可选依赖；不装不影响提示词生成
-python3 scripts/gen_prompt.py --check "/path/to/你的出图.png"
+## 输出示例
+
+以下为运行 `python3 scripts/gen_prompt.py --subject "湖畔风车小镇" --time dusk` 得到的中文提示词正文节选（真实运行输出）：
+
+```text
+湖畔风车小镇，
+不要黏土质感、软胶质感、果冻质感、糖果塑料感，不要粉彩马卡龙淡色，不要过度圆润的光滑曲面，
+精美的 low-poly 等距微缩立体景，微缩玩具世界，
+正交投影，真正的等轴测视角，约 35 度俯角，平行边保持平行，无透视汇聚，无消失点，无景深虚化，
+整个场景被整整齐齐切成一块厚实的方形底板，厚度约为主体的十分之一，边缘做一到两级台阶，侧壁是几块大岩体的切面，不做密集横向条纹，底部齐平，四周大面积留白，
+画面中只有这一个完整场景地块，没有倒锥形浮空岛，没有悬浮岛屿，没有任何漂浮物，
+低面数几何体，硬边带圆润倒角，形体简洁圆润，树木枝干等有机件为平滑曲面，模块化重复的小物件，
 ```
 
-**费用与密钥说明**：本包**不绑定任何第三方绘图或视频平台密钥，不会自动调用扣费接口**。脚本只负责生成提示词和做本地图像/视频指标分析；把提示词拿到豆包网页版免费出图，或粘进你自己的出图工具即可。若宿主 AI 本身具备图片生成工具（如 `ImageGen`），由你决定是否让 AI 调用它出图。
+## 灵感来源与致谢
 
-## 自检与回归
+很久之前自学 Blender 的时候，看得最多的教程就是 **Polygon Runway**。
+
+一块规整的小岛地、几栋切面干净的小房子、几棵几何感的树，在柔和的暖光与冷色暗部里安静地立在那里——那时候反复跟着教程搭模型、调整视角的日子，让我第一次真正喜欢上了 lowpoly 这种低多边形等轴测微缩风格，也给了我最早的关于「少即是多」的造型与光影启蒙。直到今天，每次看到这种安安静静的小世界，依然会觉得亲切、着迷。
+
+后来希望自己在用 AI 生成画面时也能稳定地留住这种质感，不再靠反复抽卡碰运气，才开始用统计分析去反推它的色彩、构图与光影规律，把一点点试出来的经验整理成常量，最终打磨成了这个 Skill。
+
+对我来说，这不只是一个工具，也是给当年那段跟着教程学 Blender 的时光交的一份小小作业。**在此向 Polygon Runway 致以由衷的敬意与感谢**，感谢他的创作与分享——是他让我爱上了这种风格，也希望这个 Skill 能把这份对微缩世界的热爱分享给更多人。
+
+### 版权与使用边界
+
+- 本项目为个人学习与社区分享性质的开源工具，与 Polygon Runway 作者无官方关联。风格方向属于致敬与学习，不替代原作者的教程与作品。
+- **本仓库不包含原作者的任何插画、教程视频或原图缩略图**；`references/perwork.json` 仅保留抽象的统计字段。
+- 代码、脚本与提示词框架以 [MIT License](./LICENSE) 开源。用于商业项目时，请遵循所使用的生图模型服务条款并尊重原作者的知识产权。
+
+## 许可证
+
+本项目以 [MIT License](./LICENSE) 开源发布，欢迎 Star、Issue 与 Pull Request。
+
+<details>
+<summary>项目目录结构与本地自检（维护参考）</summary>
+
+```text
+lowpoly-isometric-diorama/
+├── SKILL.md                    # Skill 主文档：铁律、常量、槽位表、中英骨架与修复表
+├── README.md
+├── LICENSE
+├── assets/readme/              # README 主图与明暗主题流程图（含可编辑 SVG 源文件）
+├── scripts/
+│   ├── gen_prompt.py           # 静态提示词生成器与图片指标检查
+│   ├── gen_video_prompt.py     # 图生视频提示词与视频位移检查
+│   ├── consistency_audit.py    # 常量一致性核对
+│   ├── install.sh              # 多 Agent 软链安装脚本
+│   └── selftest.py             # 离线自包含自检脚本
+├── references/                 # 统计台账 JSON（不含他人作品缩略图）
+└── templates/                  # 可选的 Claude Code 斜杠命令模板
+```
+
+本地自检命令（在新克隆的目录中可直接运行）：
 
 ```bash
 python3 scripts/selftest.py
 ```
 
-在干净的新机器上 clone 后直接运行应得到 `FAIL 数: 0`（未安装到本机 skills 目录或未提供可选测试素材时，相关项会明确标注「跳过」而不是报错）。
-
-## 目录结构
-
-```text
-lowpoly-isometric-diorama/
-├── SKILL.md                          # Skill 主文档：8 条铁律、风格常量、槽位表、中英骨架、补丁与失败修复表
-├── README.md
-├── LICENSE                           # MIT License
-├── scripts/
-│   ├── gen_prompt.py                 # 静态提示词生成器 + 图片指标 --check（标准库；--check 需 Pillow）
-│   ├── gen_video_prompt.py           # 静帧转视频提示词 + 视频运动 --check（生成零依赖；--check 需 numpy/Pillow）
-│   ├── consistency_audit.py          # SKILL.md 与生成脚本常量一致性核对
-│   ├── anim_effect_words.py          # 本地教学视频文件名动效词频统计工具（可选复跑）
-│   ├── selftest.py                   # 离线自包含回归自检（外部用户可直接跑）
-│   └── install.sh                    # 软链与斜杠命令安装器（支持 --check / --all）
-├── references/
-│   ├── perwork.json                  # 统计样本台账（仅统计字段，不含任何他人作品缩略图）
-│   ├── anim_index.json               # 场景动效样本索引
-│   ├── anim_effect_words.json        # 动效词频统计结果
-│   └── showcase/                     # 作者精选实测作品图位（预留）
-└── templates/
-    └── lowpoly-diorama.md            # 可选：Claude Code 斜杠命令模板（安装脚本会拷贝到 ~/.claude/commands/）
-```
-
-## 风格来源与版权边界（请务必阅读）
-
-- **风格灵感来源**：本 Skill 的常量与槽位体系来自对 Polygon Runway（polygonrunway.com）公开发布的低多边形等轴测风格作品与公开教程的**程序化统计与方法归纳**（彩度、画幅、明暗、冷暖比例、构图分布等可复现测量值）。
-- **不包含原作素材**：本公开包**不包含**原作者的任何插画、教程视频或原图缩略图；`references/perwork.json` 仅保留抽象统计数值。展示区的示例图（补充后）全部为作者本人使用本 Skill 提示词实测生成的作品。
-- **致敬与学习，不替代原作，不冒充官方**：本项目为社区学习者整理的开源提示词工程工具，与 Polygon Runway 作者无官方关联。请尊重原作者创作，生成的作品建议注明风格灵感方向。若用于商业项目，请自行评估所用出图模型的商用条款。
-- 代码、脚本与提示词框架以 **MIT License** 开源，欢迎 Star、Issue 与 Pull Request。
+</details>

@@ -1,140 +1,114 @@
 #!/usr/bin/env bash
-# Low-Poly 等距微缩景 技能包安装器
-#
-# 真源由本脚本位置推导（**不写死绝对路径**）：从仓库运行 → 指向仓库；
-# 从 ~/Code/AIAgent/releases/lowpoly 运行 → 指向 stable checkout。
-# 这是「可发布」的前提——写死路径会让从 release 面安装时仍指回开发面，隔离失效。
+# LowPoly Isometric Diorama 技能安装脚本
+# 支持工具：WorkBuddy（~/.workbuddy/skills）、Codex（~/.codex/skills）、Claude Code（~/.claude/skills）
 #
 # 用法：
-#   bash scripts/install.sh            # skill 软链 + /lowpoly-diorama 命令
-#   bash scripts/install.sh --all      # 额外装 codebuddy / qoder / trae 的命令
-#   bash scripts/install.sh --check    # 只校验不安装
-#
-# 注意：skill 用软链（单一真源）；**斜杠命令是拷贝**（各工具 commands 目录格式不同），
-# 改了 templates/lowpoly-diorama.md 必须重跑本脚本，否则命令与 skill 版本不一致。
+#   bash scripts/install.sh                        # 默认安装到全部支持的 Agent（软链）
+#   bash scripts/install.sh --tool workbuddy       # 仅安装到指定工具：workbuddy | codex | claude | all
+#   bash scripts/install.sh --check [--tool codex] # 只校验不安装
+#   bash scripts/install.sh --with-claude-command  # 额外把斜杠命令模板拷入 ~/.claude/commands/
 set -euo pipefail
 
 PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 NAME="lowpoly-isometric-diorama"
-CMD="lowpoly-diorama.md"
-CMD_SRC="templates/lowpoly-diorama.md"
-TS="$(date +%Y%m%d-%H%M%S)"
+TOOL="all"
 MODE="install"
+WITH_CMD=0
 
-case "${1:-}" in
-  --check) MODE="check" ;;
-  --all)   MODE="install-all" ;;
-  "")      MODE="install" ;;
-  *) echo "未知参数: $1（可用：--all | --check）" >&2; exit 2 ;;
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --tool)
+      [[ $# -ge 2 ]] || { echo "缺少 --tool 参数值" >&2; exit 2; }
+      TOOL="$2"; shift 2 ;;
+    --check)
+      MODE="check"; shift ;;
+    --with-claude-command)
+      WITH_CMD=1; shift ;;
+    *)
+      echo "未知参数: $1（可用：--tool workbuddy|codex|claude|all | --check | --with-claude-command）" >&2; exit 2 ;;
+  esac
+done
+
+case "$TOOL" in
+  workbuddy) TOOLS=("workbuddy") ;;
+  codex)     TOOLS=("codex") ;;
+  claude)    TOOLS=("claude") ;;
+  all)       TOOLS=("workbuddy" "codex" "claude") ;;
+  *) echo "不支持的 --tool 值: $TOOL（可选 workbuddy | codex | claude | all）" >&2; exit 2 ;;
 esac
 
-SKILL_TARGETS=("$HOME/.workbuddy/skills/$NAME" "$HOME/.claude/skills/$NAME")
-CMD_TARGETS=("$HOME/.claude/commands")
-if [ "$MODE" = "install-all" ]; then
-  SKILL_TARGETS+=("$HOME/.codebuddy/skills/$NAME")
-  CMD_TARGETS+=("$HOME/.qoder/commands" "$HOME/.trae/commands")
-fi
+dir_for_tool() {
+  case "$1" in
+    workbuddy) printf '%s' "$HOME/.workbuddy/skills" ;;
+    codex)     printf '%s' "$HOME/.codex/skills" ;;
+    claude)    printf '%s' "$HOME/.claude/skills" ;;
+  esac
+}
 
-# ---------- 校验 ----------
-if [ "$MODE" = "check" ]; then
-  bad=0
-  for t in "${SKILL_TARGETS[@]}"; do
-    printf '%s  ' "$t"
-    if [ ! -e "$t" ] && [ ! -L "$t" ]; then
-      echo "✗ 未安装"; bad=1; continue
-    fi
-    if [ -L "$t" ] && [ ! -e "$t" ]; then
-      echo "✗ 悬空链接 → $(readlink "$t")"; bad=1; continue
-    fi
-    if [ ! -f "$t/SKILL.md" ]; then echo "✗ 缺 SKILL.md"; bad=1; continue; fi
-    if [ -L "$t" ]; then
-      real="$(cd "$t" && pwd -P)"
-      case "$real" in
-        "$PROJ") echo "✓ symlink → 本包目录（改一处即生效）" ;;
-        *) echo "✗ 指向别处 → $real"; bad=1 ;;
-      esac
-    else
-      echo "! 实体目录（不随仓库更新，建议重装为软链）"
-    fi
-  done
-
-  for dir in "${CMD_TARGETS[@]}"; do
-    t="$dir/$CMD"
-    printf '%s  ' "$t"
-    if [ ! -f "$t" ]; then echo "✗ 未安装"; bad=1; continue; fi
-    if cmp -s "$t" "$PROJ/templates/$CMD"; then
-      echo "✓ 与本仓库一致"
-    else
-      echo "! 与 templates/$CMD 不一致（改了命令需重跑安装脚本）"
-    fi
-  done
-
-  echo ""
-  if [ "$bad" -eq 1 ]; then
-    echo "不一致：重跑 bash scripts/install.sh 修复" >&2
-    exit 1
-  fi
-  echo "一致：全部正常 ✓"
-  exit 0
-fi
-
-# ---------- 安装 ----------
-backup_then_link() {
+link_one() {
   local target="$1"
-  local parent
+  local parent ts
   parent="$(dirname "$target")"
   mkdir -p "$parent"
-  if [ -L "$target" ] && [ "$(cd "$target" && pwd -P)" = "$PROJ" ]; then
-    echo "  [跳过] 已就位: $target"
-  elif [ -L "$target" ]; then
+  if [[ -L "$target" && "$(cd "$target" 2>/dev/null && pwd -P)" == "$PROJ" ]]; then
+    echo "  [跳过] 已链接到本包: $target"
+    return
+  fi
+  if [[ -L "$target" ]]; then
     rm -f "$target"
     ln -s "$PROJ" "$target"
-    echo "  [链接] $target -> $PROJ"
-  elif [ -e "$target" ]; then
-    mv "$target" "${target}.bak-$TS"
+    echo "  [更新链接] $target -> $PROJ"
+  elif [[ -e "$target" ]]; then
+    ts="$(date +%Y%m%d-%H%M%S)"
+    mv "$target" "${target}.bak-${ts}"
     ln -s "$PROJ" "$target"
-    echo "  [备份] ${target}.bak-$TS"
-    echo "  [链接] $target -> $PROJ"
+    echo "  [备份后链接] ${target}.bak-${ts} 已备份，$target -> $PROJ"
   else
     ln -s "$PROJ" "$target"
     echo "  [链接] $target -> $PROJ"
   fi
 }
 
-install_cmd() {
-  local dir="$1"
-  mkdir -p "$dir"
-  local target="$dir/$CMD"
-  if [ -e "$target" ] && [ ! -L "$target" ]; then
-    if cmp -s "$target" "$PROJ/templates/$CMD"; then
-      echo "  [跳过] 已是最新: $target"
-      return
+bad=0
+if [[ "$MODE" == "check" ]]; then
+  echo "== 安装状态校验 =="
+  for t in "${TOOLS[@]}"; do
+    base="$(dir_for_tool "$t")"
+    target="$base/$NAME"
+    printf '  [%s] %s : ' "$t" "$target"
+    if [[ ! -e "$target" && ! -L "$target" ]]; then
+      echo "未安装"; bad=1; continue
     fi
-    mv "$target" "${target}.bak-$TS"
-    echo "  [备份] $target"
+    if [[ ! -f "$target/SKILL.md" ]]; then
+      echo "异常（未读到 SKILL.md）"; bad=1; continue
+    fi
+    real="$(cd "$target" && pwd -P)"
+    if [[ "$real" == "$PROJ" ]]; then
+      echo "正常（指向当前包）"
+    else
+      echo "已安装，但指向其他副本: $real"
+    fi
+  done
+  if [[ "$WITH_CMD" -eq 1 || "$TOOL" == "claude" ]]; then
+    cf="$HOME/.claude/commands/lowpoly-diorama.md"
+    if [[ -f "$cf" ]]; then echo "  [claude 命令] $cf 存在"; else echo "  [claude 命令] 未安装（可选，加 --with-claude-command 安装）"; fi
   fi
-  cp "$PROJ/templates/$CMD" "$target"
-  echo "  [命令] $target"
-}
-
-echo "== 安装 Low-Poly 等距微缩景 技能包 =="
-echo "真源: $PROJ"
-echo
-
-echo "-- Skill（软链接，保证单一真源）--"
-for t in "${SKILL_TARGETS[@]}"; do backup_then_link "$t"; done
-
-echo "-- Command（斜杠命令 /lowpoly-diorama）--"
-for d in "${CMD_TARGETS[@]}"; do install_cmd "$d"; done
-
-# WorkBuddy 目前没有 commands 目录（2026-10-07 实测不存在）；若未来支持则顺手装上
-if [ -d "$HOME/.workbuddy/commands" ]; then
-  echo "-- WorkBuddy 命令目录（存在才装）--"
-  install_cmd "$HOME/.workbuddy/commands"
-else
-  echo "  [跳过] ~/.workbuddy/commands 不存在 —— WorkBuddy 侧走 skill 软链，不装命令"
+  [[ "$bad" -eq 0 ]] && echo "校验完成：所选工具技能文件均可正常读取。" || { echo "存在未安装或异常项。" >&2; exit 1; }
+  exit 0
 fi
 
-echo
-echo "完成。校验：bash scripts/install.sh --check"
-echo "  python3 $PROJ/scripts/gen_prompt.py --subject '蒙德风车小镇'"
+echo "== 安装 LowPoly Isometric Diorama Skill =="
+for t in "${TOOLS[@]}"; do
+  target="$(dir_for_tool "$t")/$NAME"
+  link_one "$target"
+done
+
+if [[ "$WITH_CMD" -eq 1 ]]; then
+  cdir="$HOME/.claude/commands"
+  mkdir -p "$cdir"
+  cp "$PROJ/templates/lowpoly-diorama.md" "$cdir/lowpoly-diorama.md"
+  echo "  [Claude Code 斜杠命令] 已复制到 $cdir/lowpoly-diorama.md"
+fi
+
+echo "完成。校验命令：bash scripts/install.sh --check --tool $TOOL"
+echo "安装后请新建或重启 AI 会话以加载 Skill。"

@@ -83,6 +83,7 @@ if _tmp_dir is not None:
 
 print('\n== 4. 安装落位（未安装则跳过，装了其他副本记 INFO）==')
 links = [os.path.expanduser('~/.workbuddy/skills/lowpoly-isometric-diorama'),
+         os.path.expanduser('~/.codex/skills/lowpoly-isometric-diorama'),
          os.path.expanduser('~/.claude/skills/lowpoly-isometric-diorama')]
 installed = [l for l in links if os.path.islink(l)]
 if not installed:

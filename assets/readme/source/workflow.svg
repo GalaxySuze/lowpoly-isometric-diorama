@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="wtitle wdesc">
+  <title id="wtitle">LowPoly 微缩场景 Skill 快速上手流程</title>
+  <desc id="wdesc">从题材或参考图输入、提示词生成、Seedream 5.5 出图到本地质检与图生视频的分支流程图。</desc>
+  <defs>
+    <style>
+      :root {
+  --bg: #0f172a;
+  --bg-grid: #1e293b;
+  --mask: #0f172a;
+  --text: white;
+  --text-muted: #94a3b8;
+  --arrow: #64748b;
+  --color-primary-fill: rgba(8,51,68,0.4);
+  --color-primary-stroke: #22d3ee;
+  --color-secondary-fill: rgba(6,78,59,0.4);
+  --color-secondary-stroke: #34d399;
+  --color-tertiary-fill: rgba(76,29,149,0.4);
+  --color-tertiary-stroke: #a78bfa;
+  --color-accent-fill: rgba(120,53,15,0.3);
+  --color-accent-stroke: #fbbf24;
+  --color-alert-fill: rgba(136,19,55,0.4);
+  --color-alert-stroke: #fb7185;
+  --color-connector-fill: rgba(251,146,60,0.3);
+  --color-connector-stroke: #fb923c;
+  --color-neutral-fill: rgba(30,41,59,0.5);
+  --color-neutral-stroke: #94a3b8;
+  --color-highlight-fill: rgba(59,130,246,0.3);
+  --color-highlight-stroke: #60a5fa;
+      }
+      text { font-family: 'JetBrains Mono', 'Noto Sans SC', 'PingFang SC', sans-serif; }
+    </style>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--bg-grid)" stroke-width="0.8"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--arrow)"/>
+    </marker>
+    <marker id="arrow-hl" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-highlight-stroke)"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 背景与网格 -->
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <!-- 2. 连接箭头与线（先画底层，再画不透明 mask 与框体） -->
+  <g stroke="var(--arrow)" stroke-width="2" fill="none">
+    <path d="M 600,128 L 600,152 L 310,152 L 310,186" marker-end="url(#arrow)"/>
+    <path d="M 600,152 L 890,152 L 890,186" marker-end="url(#arrow)"/>
+    <path d="M 310,266 L 310,298 L 600,298 L 600,328" marker-end="url(#arrow)"/>
+    <path d="M 890,266 L 890,298 L 600,298"/>
+    <path d="M 600,410 L 600,450" marker-end="url(#arrow)"/>
+    <path d="M 600,526 L 600,556" marker-end="url(#arrow)"/>
+    <path d="M 740,614 L 850,614" stroke="var(--color-highlight-stroke)" stroke-width="2.5" marker-end="url(#arrow-hl)"/>
+  </g>
+  <!-- 未达标左侧外回环 -->
+  <path d="M 460,614 L 70,614 L 70,369 L 380,369" fill="none" stroke="var(--color-alert-stroke)" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+
+  <!-- 3/4/5/6. 框体与不透明遮罩 -->
+  <rect x="390" y="56" width="420" height="72" rx="26" fill="var(--mask)"/><rect x="390" y="56" width="420" height="72" rx="26" fill="var(--color-highlight-fill)" stroke="var(--color-highlight-stroke)" stroke-width="1.5"/><text x="600.0" y="88.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">输入：一句题材描述 或 一张参考图</text><text x="600.0" y="116.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">直接发给支持本 Skill 的 AI Agent</text>
+
+  <rect x="150" y="186" width="320" height="80" rx="6" fill="var(--mask)"/><rect x="150" y="186" width="320" height="80" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/><text x="310.0" y="222.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">纯文字题材</text><text x="310.0" y="250.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">自动匹配容器、配色与时段槽位</text>
+  <rect x="730" y="186" width="320" height="80" rx="6" fill="var(--mask)"/><rect x="730" y="186" width="320" height="80" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/><text x="890.0" y="222.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">参考图输入</text><text x="890.0" y="250.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">只借内容元素，不继承原图风格</text>
+
+  <rect x="380" y="328" width="440" height="82" rx="6" fill="var(--mask)"/><rect x="380" y="328" width="440" height="82" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/><text x="600.0" y="365.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">运行脚本 gen_prompt.py</text><text x="600.0" y="393.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">本地拼装提示词 · 纯 Python 零依赖</text>
+
+  <!-- 平行四边形输出节点：Seedream 5.5 生图 -->
+  <polygon points="400,450 800,450 816,526 384,526" fill="var(--mask)"/>
+  <polygon points="400,450 800,450 816,526 384,526" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+  <text x="600" y="485" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">Seedream 5.5 生图模型出图</text>
+  <text x="600" y="512" fill="var(--text-muted)" font-size="18" text-anchor="middle">建议 4:3 画幅 · 其他生图模型待测试</text>
+
+  <!-- 决策菱形：本地质检是否达标 -->
+  <polygon points="600,556 740,614 600,672 460,614" fill="var(--mask)"/>
+  <polygon points="600,556 740,614 600,672 460,614" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5"/>
+  <text x="600" y="608" fill="var(--text)" font-size="20" font-weight="600" text-anchor="middle">本地质检</text>
+  <text x="600" y="632" fill="var(--text)" font-size="20" font-weight="600" text-anchor="middle">达标了吗？</text>
+
+  <rect x="850" y="576" width="310" height="76" rx="25" fill="var(--mask)"/><rect x="850" y="576" width="310" height="76" rx="25" fill="var(--color-highlight-fill)" stroke="var(--color-highlight-stroke)" stroke-width="1.5"/><text x="1005.0" y="610.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">满意后转图生视频</text><text x="1005.0" y="638.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">生成配套动态提示词</text>
+
+  <!-- 箭头标签（clearance 10px） -->
+  <g fill="var(--text-muted)" font-size="18">
+    <text x="324" y="142">题材</text>
+    <text x="868" y="142" text-anchor="end">图片</text>
+    <text x="784" y="604" fill="var(--color-highlight-stroke)" font-weight="600">是</text>
+    <text x="220" y="598" fill="var(--color-alert-stroke)" font-weight="600">否 · 按方向提示改槽位重出</text>
+  </g>
+
+  <!-- 图例（最低元素下方 ≥20px） -->
+  <g font-size="18" fill="var(--text-muted)">
+    <rect x="60" y="700" width="18" height="18" rx="3" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)"/>
+    <text x="88" y="716">输入处理</text>
+    <rect x="210" y="700" width="18" height="18" rx="3" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)"/>
+    <text x="238" y="716">本地脚本</text>
+    <polygon points="376,700 388,709 376,718 364,709" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)"/>
+    <text x="396" y="716">条件判断</text>
+    <line x1="500" y1="709" x2="532" y2="709" stroke="var(--color-alert-stroke)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="542" y="716">改稿回环</text>
+  </g>
+</svg>
