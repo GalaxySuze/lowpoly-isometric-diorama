@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="LowPoly 微缩场景 Skill：面向 AI Agent 工具的等轴测微缩立体景提示词生成与质检工具包，以 Seedream 5.5 生图模型校准">
+  <img src="./assets/readme/hero.svg" width="100%" alt="LowPoly 微缩场景 Skill：通过 AI Agent 工具生成 Low-Poly 等轴微缩场景，以 Seedream 5.5 生图模型校准">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
   <img src="./assets/readme/badge-license.svg" height="28" alt="MIT 开源许可证">
 </p>
 
-**lowpoly-isometric-diorama** 是一个给 AI Agent 工具使用的 Low-Poly 等轴测微缩立体景（diorama）提示词与质检 Skill（已在 WorkBuddy、Codex、Claude Code 中测试过）。
+**lowpoly-isometric-diorama** 是一个通过 AI Agent 工具生成 Low-Poly 等轴微缩场景的 Skill。
 
 输入一句话题材或一张参考图，它会按照校准过的风格常量生成中英提示词，并附带你做静态图转短视频的动态提示词与本地量化质检脚本。提示词以 **Seedream 5.5 生图模型**为校准基准，其他生图模型待测试。
 
