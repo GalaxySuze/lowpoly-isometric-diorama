@@ -60,22 +60,22 @@
   <!-- 3/4/5/6. 框体与不透明遮罩 -->
   <rect x="390" y="56" width="420" height="72" rx="26" fill="var(--mask)"/><rect x="390" y="56" width="420" height="72" rx="26" fill="var(--color-highlight-fill)" stroke="var(--color-highlight-stroke)" stroke-width="1.5"/><text x="600.0" y="88.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">输入：一句题材描述 或 一张参考图</text><text x="600.0" y="116.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">直接发给支持本 Skill 的 AI Agent</text>
 
-  <rect x="150" y="186" width="320" height="80" rx="6" fill="var(--mask)"/><rect x="150" y="186" width="320" height="80" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/><text x="310.0" y="222.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">纯文字题材</text><text x="310.0" y="250.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">自动匹配容器、配色与时段槽位</text>
-  <rect x="730" y="186" width="320" height="80" rx="6" fill="var(--mask)"/><rect x="730" y="186" width="320" height="80" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/><text x="890.0" y="222.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">参考图输入</text><text x="890.0" y="250.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">只借内容元素，不继承原图风格</text>
+  <rect x="150" y="186" width="320" height="80" rx="6" fill="var(--mask)"/><rect x="150" y="186" width="320" height="80" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/><text x="310.0" y="222.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">纯文字题材</text><text x="310.0" y="250.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">自动搭配布局、配色和时间</text>
+  <rect x="730" y="186" width="320" height="80" rx="6" fill="var(--mask)"/><rect x="730" y="186" width="320" height="80" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/><text x="890.0" y="222.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">参考图输入</text><text x="890.0" y="250.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">只借图里的物体和布局</text>
 
-  <rect x="380" y="328" width="440" height="82" rx="6" fill="var(--mask)"/><rect x="380" y="328" width="440" height="82" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/><text x="600.0" y="365.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">运行脚本 gen_prompt.py</text><text x="600.0" y="393.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">本地拼装提示词 · 纯 Python 零依赖</text>
+  <rect x="380" y="328" width="440" height="82" rx="6" fill="var(--mask)"/><rect x="380" y="328" width="440" height="82" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/><text x="600.0" y="365.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">运行脚本 gen_prompt.py</text><text x="600.0" y="393.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">在本地写出完整的中英文提示词</text>
 
   <!-- 平行四边形输出节点：Seedream 5.5 生图 -->
   <polygon points="400,450 800,450 816,526 384,526" fill="var(--mask)"/>
   <polygon points="400,450 800,450 816,526 384,526" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
-  <text x="600" y="485" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">Seedream 5.5 生图模型出图</text>
+  <text x="600" y="485" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">你用 Seedream 5.5 生成图片</text>
   <text x="600" y="512" fill="var(--text-muted)" font-size="18" text-anchor="middle">建议 4:3 画幅 · 其他生图模型待测试</text>
 
   <!-- 决策菱形：本地质检是否达标 -->
   <polygon points="600,556 740,614 600,672 460,614" fill="var(--mask)"/>
   <polygon points="600,556 740,614 600,672 460,614" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5"/>
-  <text x="600" y="608" fill="var(--text)" font-size="20" font-weight="600" text-anchor="middle">本地质检</text>
-  <text x="600" y="632" fill="var(--text)" font-size="20" font-weight="600" text-anchor="middle">达标了吗？</text>
+  <text x="600" y="608" fill="var(--text)" font-size="20" font-weight="600" text-anchor="middle">画面检查</text>
+  <text x="600" y="632" fill="var(--text)" font-size="20" font-weight="600" text-anchor="middle">效果满意吗？</text>
 
   <rect x="850" y="576" width="310" height="76" rx="25" fill="var(--mask)"/><rect x="850" y="576" width="310" height="76" rx="25" fill="var(--color-highlight-fill)" stroke="var(--color-highlight-stroke)" stroke-width="1.5"/><text x="1005.0" y="610.0" fill="var(--text)" font-size="21" font-weight="600" text-anchor="middle">满意后转图生视频</text><text x="1005.0" y="638.0" fill="var(--text-muted)" font-size="18" font-weight="400" text-anchor="middle">生成配套动态提示词</text>
 
@@ -84,18 +84,18 @@
     <text x="324" y="142">题材</text>
     <text x="868" y="142" text-anchor="end">图片</text>
     <text x="784" y="604" fill="var(--color-highlight-stroke)" font-weight="600">是</text>
-    <text x="220" y="598" fill="var(--color-alert-stroke)" font-weight="600">否 · 按方向提示改槽位重出</text>
+    <text x="200" y="598" fill="var(--color-alert-stroke)" font-weight="600">否 · 改提示词重试</text>
   </g>
 
   <!-- 图例（最低元素下方 ≥20px） -->
   <g font-size="18" fill="var(--text-muted)">
     <rect x="60" y="700" width="18" height="18" rx="3" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)"/>
-    <text x="88" y="716">输入处理</text>
+    <text x="88" y="716">输入内容</text>
     <rect x="210" y="700" width="18" height="18" rx="3" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)"/>
     <text x="238" y="716">本地脚本</text>
     <polygon points="376,700 388,709 376,718 364,709" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)"/>
-    <text x="396" y="716">条件判断</text>
+    <text x="396" y="716">效果检查</text>
     <line x1="500" y1="709" x2="532" y2="709" stroke="var(--color-alert-stroke)" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="542" y="716">改稿回环</text>
+    <text x="542" y="716">修改重试</text>
   </g>
 </svg>

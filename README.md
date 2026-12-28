@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="LowPoly 微缩场景 Skill：通过 AI Agent 工具生成 Low-Poly 等轴微缩场景，以 Seedream 5.5 生图模型校准">
+  <img src="./assets/readme/hero.svg" width="100%" alt="LowPoly 微缩场景提示词 Skill：通过 AI Agent 工具生成 Low-Poly 等轴微缩场景提示词">
 </p>
 
 <p align="center">
@@ -10,41 +10,41 @@
   <img src="./assets/readme/badge-license.svg" height="28" alt="MIT 开源许可证">
 </p>
 
-**lowpoly-isometric-diorama** 是一个通过 AI Agent 工具生成 Low-Poly 等轴微缩场景的 Skill。
+**lowpoly-isometric-diorama** 是一个通过 AI Agent 工具生成 Low-Poly 等轴微缩场景提示词的 Skill。
 
-输入一句话题材或一张参考图，它会按照校准过的风格常量生成中英提示词，并附带你做静态图转短视频的动态提示词与本地量化质检脚本。提示词以 **Seedream 5.5 生图模型**为校准基准，其他生图模型待测试。
+给它一句话题材（比如「雪夜森林里的灯塔小屋」）或一张参考图，它就能帮你写出可以直接用于生图的中英文提示词。请注意：**Skill 只负责写提示词和做画面检查，本身不直接画场景**。出图由你拿提示词到 **Seedream 5.5** 里完成（提示词按 Seedream 5.5 调校，其他生图模型待测试）。图满意后，它还能继续帮你写图生视频的提示词。
 
 ## 核心能力
 
-- **稳定的风格常量体系**：固化正交投影、35.264° 等轴测俯角、4:3 画幅、实体厚板基座、封闭空间无远景与冷暖光影对比等核心常量，仅开放题材、配色、时段等变量槽位供调整。
-- **多模式槽位生成**：支持纯文字题材与参考图两种输入方式；参考图仅提取场景内容元素，不继承原图透视、配色浓度与时段，风格语言由常量统一接管。
-- **面向 Seedream 5.5 校准的提示词输出**：内置针对生图模型常见偏差（软胶与黏土质感、暗部偏灰、元素超载）的前置约束与强肯定句改写，并支持一次生成多个配色变体。
-- **图生视频动态提示词模块**：采用固定机位与真实位移生命源设计，针对图生视频中的画面静止或仅靠亮度闪烁产生的假运动提供规避方案。
-- **本地量化质检脚本**：静态图检查彩度、亮度、暗部冷色与元素拥挤度；视频检查逐帧位移与运动覆盖指标，并给出按偏离方向区分的调整建议。
+- **风格稳定，不容易跑偏**：把等轴测正交视角、4:3 画幅、厚实方块底座、冷暗部配暖光这些决定风格的关键要求固定写进提示词，只把题材、配色、时间（白天/黄昏/夜晚）留给你换。
+- **打字或给参考图都能用**：可以直接文字描述场景，也可以给一张参考图。给参考图时只借里面的物体和布局（比如有哪些房子、树、小路），不会把原图的视角和颜色照搬过来冲乱风格。
+- **提前避开常见翻车效果**：提示词里已经写好避免黏土感、塑料感、画面发灰、东西堆太满的约束，不用反复试词；也支持一次生成 4 套不同配色方案供你挑。
+- **图生视频提示词**：默认让镜头保持不动，让树、水、旗帜、烟这些画面元素真正移动起来（比如树枝摇摆、溪水流动），减少视频像一张静止照片、或者只靠灯光一闪一闪冒充运动的情况。
+- **本地自动检查画面**：图片或视频生成后，可以用脚本检查颜色浓度、明暗、色调和画面是否太挤（视频检查元素位移幅度）。如果效果不理想，会告诉你哪一项偏了、提示词往哪个方向改。
 
-## 适用与验证边界
+## 测试情况与使用说明
 
-为便于判断是否适合你的使用场景，明确列出当前的测试与验证范围：
+下面是目前实际测试过的环境和注意事项，方便你判断适不适合自己：
 
-| 项目 | 当前范围与状态 |
+| 项目 | 说明 |
 | --- | --- |
-| Agent 运行环境 | 已在 **WorkBuddy、Codex、Claude Code** 中测试过 |
-| 生图模型 | 以 **Seedream 5.5 生图模型**为校准基准；**其他生图模型待测试** |
-| 提示词生成依赖 | Python 3 标准库，无需安装第三方包，离线本地运行 |
-| 本地质检可选依赖 | 静态图质检需 Pillow；视频质检需 numpy 与 Pillow（未安装不影响提示词生成） |
-| 密钥与计费 | 本包不内置第三方绘图或视频平台密钥，也不会自动调用扣费接口；出图与视频生成由你自行在相应工具中完成 |
+| 测试过的 AI Agent 工具 | **WorkBuddy、Codex、Claude Code**（其他支持 Skill 的工具可自行安装尝试） |
+| 生图模型 | 提示词按 **Seedream 5.5** 调校；**其他生图模型待测试**，直接套用效果可能有差异 |
+| 生成提示词需要什么 | 只需电脑装有 Python 3，不用额外安装第三方库，离线就能运行 |
+| 画面检查功能（可选） | 检查图片需安装 Pillow，检查视频需安装 numpy 和 Pillow；不装也不影响生成提示词 |
+| 会不会自动扣费 | 不会。Skill 只在本地生成提示词文字和运行检查脚本，不内置任何平台密钥；拿提示词去生图由你自己操作 |
 
 ## 安装
 
-支持以下 Agent 工具，安装脚本会将本技能包软链至对应的技能目录（指定单个工具时，`--tool` 参数值依次为 `workbuddy`、`codex`、`claude`）：
+目前支持以下三种 AI Agent 工具。安装脚本会把仓库链接到对应的技能目录（相当于建一个快捷方式，不重复占硬盘空间；想只装其中一个工具，可加 `--tool`，取值依次为 `workbuddy`、`codex`、`claude`）：
 
-| Agent 工具 | 技能目录 |
+| AI Agent 工具 | 安装到的目录 |
 | --- | --- |
 | WorkBuddy | `~/.workbuddy/skills` |
 | Codex | `~/.codex/skills` |
 | Claude Code | `~/.claude/skills` |
 
-### 方式一：通过安装脚本安装（推荐）
+### 方式一：运行安装脚本（推荐）
 
 ```bash
 git clone https://github.com/GalaxySuze/lowpoly-isometric-diorama.git
@@ -60,11 +60,11 @@ bash scripts/install.sh --tool workbuddy
 bash scripts/install.sh --check
 ```
 
-安装脚本使用软链保持单一文件来源。若目标位置已存在同名目录，会先自动备份为 `.bak-时间戳` 再建立软链，不会直接删除原有文件。
+如果安装位置已经存在同名文件夹，脚本会先把它改名为 `.bak-时间戳` 备份好，再建立链接，**不会直接删除你原来的文件**。
 
-### 方式二：手动软链安装
+### 方式二：手动建立链接
 
-也可以直接将整个仓库目录软链到对应工具的技能目录，目录名保持 `lowpoly-isometric-diorama`：
+也可以手动把下载好的仓库文件夹链接到对应工具的技能目录下（文件夹名字保持 `lowpoly-isometric-diorama` 不变）：
 
 ```bash
 ln -s "$(pwd)" ~/.workbuddy/skills/lowpoly-isometric-diorama   # WorkBuddy
@@ -72,28 +72,28 @@ ln -s "$(pwd)" ~/.codex/skills/lowpoly-isometric-diorama       # Codex
 ln -s "$(pwd)" ~/.claude/skills/lowpoly-isometric-diorama      # Claude Code
 ```
 
-> 安装完成后，请新建或重启对应的 Agent 会话以加载本 Skill。
+> 安装完成后，请新开一个对话（或重启对应工具），让 AI 加载这个 Skill。
 
 ## 快速上手
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/workflow-dark.png">
-  <img src="./assets/readme/workflow-light.png" width="100%" alt="LowPoly 微缩场景 Skill 从题材或参考图输入、提示词生成、Seedream 5.5 出图、本地质检到图生视频的操作流程图">
+  <img src="./assets/readme/workflow-light.png" width="100%" alt="使用流程：输入题材或参考图，由 Skill 写出提示词，再拿到 Seedream 5.5 出图并做效果检查">
 </picture>
 
-### 1. 直接用自然语言调用
+### 1. 最简单：直接跟 AI 对话
 
-安装后在支持的 AI Agent 会话中直接说明题材或提供参考图即可：
+装好后，在 WorkBuddy、Codex 或 Claude Code 的对话里直接说你的想法，或把参考图发给它，比如：
 
-> 帮我生成一个「雪夜森林中的灯塔守塔人小屋」的 LowPoly 等轴测微缩场景提示词，比例 4:3。
+> 帮我写一段「雪夜森林中的灯塔小屋」LowPoly 微缩场景的提示词，比例 4:3。
 
-> 参考这张图片（提供路径或附件），只提取它的场景内容，帮我转成 LowPoly 微缩立体景提示词。
+> 参考这张图片（拖进对话或给文件路径），只借里面的场景内容，帮我写一段 LowPoly 微缩场景提示词。
 
-> 这张静态图已经定稿，帮我生成一段 6 秒的图生视频提示词，主运动用树冠摆动和水流。
+> 这张静态图已经做好了，帮我写一段 6 秒的图生视频提示词，主要运动是树冠摆动和水流。
 
-### 2. 通过脚本命令直接运行
+### 2. 自己运行脚本（不用开 AI 对话）
 
-提示词生成器可脱离 AI 会话独立运行，仅依赖 Python 3 标准库：
+生成提示词的脚本在本地离线就能跑，在终端里执行会直接打印出提示词文字，复制去生图即可：
 
 ```bash
 # 生成中文提示词（以 Seedream 5.5 校准）
@@ -110,11 +110,11 @@ pip install pillow
 python3 scripts/gen_prompt.py --check "/path/to/image.png"
 ```
 
-完整的槽位取值、提示词骨架说明与翻车修复表见仓库内的 [`SKILL.md`](./SKILL.md)。
+想自己调整风格细节或查看更多选项，可以查看仓库里的 [`SKILL.md`](./SKILL.md)，里面整理了全部风格规则、可改的参数和常见问题的修改方法。
 
 ## 输出示例
 
-以下为运行 `python3 scripts/gen_prompt.py --subject "湖畔风车小镇" --time dusk` 得到的中文提示词正文节选（真实运行输出）：
+下面是运行上面第一条命令真实生成出来的提示词（节选）。你可以把生成出的提示词直接复制到 Seedream 5.5 里出图：
 
 ```text
 湖畔风车小镇，
@@ -159,7 +159,7 @@ lowpoly-isometric-diorama/
 │   ├── gen_prompt.py           # 静态提示词生成器与图片指标检查
 │   ├── gen_video_prompt.py     # 图生视频提示词与视频位移检查
 │   ├── consistency_audit.py    # 常量一致性核对
-│   ├── install.sh              # 多 Agent 软链安装脚本
+│   ├── install.sh              # 多工具自动安装脚本
 │   └── selftest.py             # 离线自包含自检脚本
 ├── references/                 # 统计台账 JSON（不含他人作品缩略图）
 └── templates/                  # 可选的 Claude Code 斜杠命令模板
