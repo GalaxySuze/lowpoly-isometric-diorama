@@ -148,14 +148,24 @@ python3 scripts/gen_prompt.py --check "/path/to/image.png"
 
 <table>
   <tr>
-    <td width="33.3%"><img src="./assets/readme/showcase/glasshouse.jpg" alt="玻璃花房微缩场景实测效果" width="100%"></td>
-    <td width="33.3%"><img src="./assets/readme/showcase/neon-pier.jpg" alt="海上霓虹加油站微缩场景实测效果" width="100%"></td>
-    <td width="33.3%"><img src="./assets/readme/showcase/space-pod.jpg" alt="深空休眠舱微缩场景实测效果" width="100%"></td>
+    <td width="33.3%"><img src="./assets/readme/showcase/01-bedroom.jpg" alt="星夜卧室微缩场景实测效果" width="100%"></td>
+    <td width="33.3%"><img src="./assets/readme/showcase/02-sleep-pod.jpg" alt="深空休眠舱微缩场景实测效果" width="100%"></td>
+    <td width="33.3%"><img src="./assets/readme/showcase/03-neon-pier.jpg" alt="海上加油站微缩场景实测效果" width="100%"></td>
   </tr>
   <tr>
-    <td align="center">玻璃花房</td>
-    <td align="center">海上加油站</td>
+    <td align="center">星夜卧室</td>
     <td align="center">深空休眠舱</td>
+    <td align="center">海上加油站</td>
+  </tr>
+  <tr>
+    <td width="33.3%"><img src="./assets/readme/showcase/04-tree-hollow.jpg" alt="森林树洞微缩场景实测效果" width="100%"></td>
+    <td width="33.3%"><img src="./assets/readme/showcase/05-courtyard.jpg" alt="山水小院微缩场景实测效果" width="100%"></td>
+    <td width="33.3%"><img src="./assets/readme/showcase/06-glasshouse.jpg" alt="玻璃花房微缩场景实测效果" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center">森林树洞</td>
+    <td align="center">山水小院</td>
+    <td align="center">玻璃花房</td>
   </tr>
 </table>
 
@@ -176,7 +186,7 @@ python3 scripts/gen_prompt.py --check "/path/to/image.png"
 
 一块规整的小岛、两块切面干净的房体、几棵几何感的树，在柔和的暖光与冷色暗部里安静地立在那里，竟然也能如此的生动和鲜活。那些反复跟着教程搭模型、调视角的时光，让我愈加喜欢 LowPoly 这种低多边形等轴测微缩风格，也给了我最早的关于「少即是多」的造型与光影启蒙。直到现在，每次看到这种安安静静的小世界，依然会觉得亲切和有趣。
 
-后来希望自己在用 AI 生成画面时也能稳定地留住这种质感，不再靠反复抽卡碰运气，才开始从 364 张作品的色彩、构图与光影统计里反推它的规律，把一点点试出来的经验整理成常量，最终打磨成了这个 Skill。
+后来希望自己在用 AI 生成画面时也能稳定地留住这种质感，不再靠反复抽卡碰运气，才开始从各类作品中慢慢摸索色彩、构图与光影的规律，把一点点试出来的经验整理成常量，最终打磨成了这个 Skill。
 
 对我来说，这不只是一个工具，也是给当年那段跟着教程学 Blender 的时光交的一份小小作业。**在此向 Polygon Runway 致以由衷的敬意与感谢**，感谢 Polygon Runway 的创作与分享——是他让我爱上了这种风格，也希望这个 Skill 能把这份对微缩世界的热爱分享给更多人。
 
@@ -184,7 +194,7 @@ python3 scripts/gen_prompt.py --check "/path/to/image.png"
 
 代码、脚本与提示词框架以 [MIT License](./LICENSE) 开源，欢迎 Star、Issue 与 Pull Request。
 
-本项目为个人学习与社区分享性质的开源工具，与 Polygon Runway 无官方关联；风格方向属于致敬与学习，不替代原作者的教程与作品。**仓库不包含原作者的任何插画、教程视频或原图缩略图**，仅保留了抽象的统计数据。用于商业项目时，请遵循所使用的生图模型服务条款并尊重原作者的知识产权。
+本项目为个人学习与社区分享性质的开源工具，与 Polygon Runway 无官方关联；风格方向属于致敬与学习，不替代原作者的教程与作品。**仓库不包含原作者的任何插画、教程视频或原图缩略图**，所有提示词规则均来自自己的搭景试错与使用总结。用于商业项目时，请遵循所使用的生图模型服务条款并尊重原作者的知识产权。
 
 <details>
 <summary>项目目录结构与本地自检（维护参考，普通使用可跳过）</summary>
