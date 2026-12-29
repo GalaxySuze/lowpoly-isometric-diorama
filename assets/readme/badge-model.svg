@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="196" height="32" viewBox="0 0 196 32" role="img" aria-labelledby="t">
-  <title id="t">Model: Seedream 5.5</title>
-  <rect width="196" height="32" rx="6" fill="#0E7490"/>
-  <rect width="67" height="32" rx="6" fill="#1E3A5F"/>
-  <rect x="61" width="12" height="32" fill="#1E3A5F"/>
-  <rect x="67" width="1" height="32" fill="#FFFFFF" fill-opacity="0.18"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#F8FAFC" text-anchor="middle">
-    <text x="33.5" y="21">Model</text>
-    <text x="131.6" y="21">Seedream 5.5</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="30" viewBox="0 0 176 30" role="img" aria-label="Seedream 5.5 生图模型校准">
+  <title>Seedream 5.5 生图模型校准</title>
+  <rect x="0.5" y="0.5" width="175" height="29" rx="6" fill="#142446" stroke="#F2C572" stroke-opacity="0.38"/>
+  <rect x="0.5" y="0.5" width="6" height="29" rx="3" fill="#F2C572"/>
+  <text x="91.0" y="19.5" fill="#F5EFE4" font-family="-apple-system, 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Seedream 5.5 调校</text>
 </svg>
